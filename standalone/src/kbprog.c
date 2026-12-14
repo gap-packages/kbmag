@@ -289,7 +289,18 @@ void read_kbprog_command(int argc, char *argv[], rewriting_system *rwsptr)
       arg++;
       if (arg >= argc)
         badusage();
-      rwsptr->maxstates = atoi(argv[arg]);
+      {
+        /* Where long has 32 bits, strtol returns LONG_MAX for a value that
+         * is too large, and LONG_MAX is above MAXSTATES_LIMIT, so the test
+         * below rejects it there too. */
+        long ms = strtol(argv[arg], 0, 10);
+        if (ms < 1 || ms > MAXSTATES_LIMIT) {
+          fprintf(stderr, "Error: maxstates must be between 1 and %d.\n",
+                  MAXSTATES_LIMIT);
+          exit(1);
+        }
+        rwsptr->maxstates = (int)ms;
+      }
     }
     else if (strcmp(argv[arg], "-sort") == 0) {
       rwsptr->sorteqns = TRUE;
