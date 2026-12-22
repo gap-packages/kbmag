@@ -27,7 +27,7 @@ For more detail, the user could try looking in the source file
 &fsa; are currently implemented as &GAP; records, as they were
 previously in &GAP;3. This interface may be updated to the style of
 &GAP;4 at some stage. (Note that the abbreviation &fsa; will be used for
-both singular and the plural.)
+both the singular and the plural.)
 <P/>
 The alphabet of an &fsa; is itself a record that must contain at least
 the two components <C>type</C> and <C>size</C>, 
@@ -55,9 +55,9 @@ The functions <Ref Func="ReductionAutomaton"/>,
 <Ref Func="FirstWordDifferenceAutomaton"/>, 
 <Ref Func="SecondWordDifferenceAutomaton"/> 
 and <Ref Func="GeneralMultiplier"/>  
-mentioned in earlier sections all return a &fsa;. 
+mentioned in earlier sections all return an &fsa;. 
 The other possibilities for the user to construct
-a &fsa; are to use the function <Ref Func="FSA"/>  
+an &fsa; are to use the function <Ref Func="FSA"/>  
 or to read one in from a file.
 In the latter case, the user must immediately call 
 <Ref Func="InitializeFSA"/> on the record that has been read in. 
@@ -81,7 +81,7 @@ Tests whether &fsa; is a record describing a valid initialized &fsa;.
    <Func Name="InitializeFSA" 
      Arg = "fsa" /> 
 <Description>
-Initializes a record representing a &fsa; that has been read in from
+Initializes a record representing an &fsa; that has been read in from
 a file.
 <P/>
 </Description>
@@ -188,7 +188,7 @@ of lists, where the <M>e</M>-th entry in the <M>s</M>-th inner list is
 <Description>
 The transition table is returned as a list of lists,
 where each entry in the <M>s</M>-th inner list is
-is a two-element list <C>[e,t]</C> of integers that represents a transition
+a two-element list <C>[e,t]</C> of integers that represents a transition
 from state number <M>s</M> to state number <M>t</M> 
 under letter number <M>e</M>.
 We can also have <M>e=0</M>, representing transitions with no label
@@ -422,7 +422,7 @@ be accessible for it to be <C>bfs</C>.
 Replaces &fsa; by one with the same language but in <C>bfs</C> form.
 This can be useful for comparing the languages of two &fsa;.
 In fact <Ref Func="MinimizeFSA"/>  and <Ref Func="BFSFSA"/>  
-are applied in turn to a deteministic &fsa;, 
+are applied in turn to a deterministic &fsa;, 
 then the resulting transition table is
 uniquely determined by the language of the &fsa;.
 <P/>
@@ -433,7 +433,7 @@ uniquely determined by the language of the &fsa;.
    <Func Name="LSizeDFA" 
      Arg = "fsa" /> 
 <Description>
-The size of the acceted language of &fsa;, which must be deterministic.
+The size of the accepted language of &fsa;, which must be deterministic.
 This only works if &fsa; is trim. 
 If not, then <Ref Func="TrimFSA"/>  must be called first.
 <P/>
@@ -446,7 +446,7 @@ If not, then <Ref Func="TrimFSA"/>  must be called first.
 <Description>
 The words in the language of &fsa; of length <M>l</M> satisfying
 <M>min \le l \le max</M> are returned in a list. The words will either
-be lists of integers, for <E>simple</E> type alphabets, of lists of
+be lists of integers, for <E>simple</E> type alphabets, or lists of
 words in the underlying free group or monoid for alphabets of type
 <E>identifiers</E>.
 <P/>
@@ -481,7 +481,7 @@ Returns a deterministic &fsa; with the same language as &fsa;.
    <Func Name="MinimizeFSA" 
      Arg = "fsa" /> 
 <Description>
-Returns a &fsa; with the same language as &fsa; and a minimal
+Returns an &fsa; with the same language as &fsa; and a minimal
 number of states.
 <P/>
 </Description>
@@ -501,7 +501,7 @@ complement of that of &fsa;.
    <Func Name="StarFSA" 
      Arg = "fsa" /> 
 <Description>
-Returns a &fsa; whose language is <M>L^{*}</M>, where <M>L</M> 
+Returns an &fsa; whose language is <M>L^{*}</M>, where <M>L</M> 
 is the language of &fsa;.
 </Description>
 </ManSection>
@@ -519,7 +519,7 @@ of &fsa;.
    <Func Name="ExistsFSA" 
      Arg = "fsa" /> 
 <Description>
-&fsa; should be two-variable &fsa; on an alphabet <M>A</M>. 
+&fsa; should be a two-variable &fsa; on an alphabet <M>A</M>. 
 An &fsa; is returned that accepts a word <M>w_1 \in A^{*}</M> 
 if and only if there exists a word <M>w_2 \in A^{*}</M> 
 with <M>(w_1,w_2)</M> in the language of &fsa;.
@@ -585,7 +585,7 @@ returns <C>true</C> or <C>false</C>.
      Arg = "fsa" /> 
 <Description>
 Returns the growth function of &fsa;. 
-This is a rational function, of which the the coefficient of <M>x^n</M> 
+This is a rational function, of which the coefficient of <M>x^n</M> 
 in its Taylor expansion is equal to the number of words of length <M>n</M> 
 in the accepted language of &fsa;.
 <P/>
