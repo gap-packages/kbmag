@@ -359,7 +359,7 @@ have no effect!
       maximum  number   of  word-differences allowed   when  running
       <Ref Func="AutomaticStructure"/>,  respectively. 
       These numbers are normally increased
-      automatically   when required, so it   unusual to  want to set
+      automatically   when required, so it   is unusual to  want to set
       these  flags. They can   be set when  either  it is desired to
       limit these parameters   (and  prevent them   being  increased
       automatically), or (as   occasionally happens), the number  of
@@ -522,7 +522,7 @@ states for the different letters in the alphabet of &rws;.
 <Description>
 These two functions do the same thing, namely to
 test  whether the word <M>w</M> in  the generators of  the freestructure
-<C>FreeStructure(rws)</C>  of the rewriting system system
+<C>FreeStructure(rws)</C>  of the rewriting system
 &rws; is reduced or not, and return <C>true</C> or <C>false</C>.
 <P/>
 <Ref Func="IsReducedWord"/>  can only be used after <Ref Func="KnuthBendix"/> 
@@ -669,7 +669,7 @@ Here are five examples to illustrate the operations described above.
 <Heading>Example 1</Heading>
 
 <Index Key="alternating group A4 example"></Index> 
-We start with a easy example - the alternating group <M>A_4</M>.
+We start with an easy example - the alternating group <M>A_4</M>.
 <P/>
 <Example><![CDATA[
 gap> F := FreeGroup( "a", "b" );;

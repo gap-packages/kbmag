@@ -2,7 +2,7 @@ This file describes changes in the kbmag package.
 
 ## 1.6.1 (2026-09-14)
 
-- Add support Windows with Mingw as well
+- Add support for Windows with Mingw as well
 
 ## 1.6.0 (2026-08-15)
 

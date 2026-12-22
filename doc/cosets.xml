@@ -11,7 +11,7 @@
 <Chapter Label="chap-cosets">
 <Heading>The Knuth-Bendix program on cosets</Heading>
 
-It is possible to use the Knuth-Bendix and Automatic Structure program
+It is possible to use the Knuth-Bendix and Automatic Structure programs
 on cosets  of a specified subgroup <M>H</M> of <M>G</M>. Most of the
 functions in the preceding chapter have analogues for cosets rather
 than for elements. It is also possible sometimes to compute a complete
@@ -179,7 +179,7 @@ used to define <M>H</M>.
      Arg = "rws subrws w"  /> 
 <Description>
 This operation tests whether the word <M>w</M> in  the generators 
-of  the freestructure <C>FreeStructure(rws)</C> of the rewriting system system 
+of  the freestructure <C>FreeStructure(rws)</C> of the rewriting system 
 &rws; is reduced or not as a coset representative of the subgroup <M>H</M>
 of <M>G</M>. It returns <C>true</C> or <C>false</C>.
 <P/>
@@ -285,7 +285,7 @@ representatives of <M>H</M> in <M>G</M>, where <C>subrws</C> and &rws; are
 the rewriting systems for <M>H</M> and <M>G</M>.
 This is a rational function, of which
 the coefficient of <M>x^n</M> in its Taylor expansion is equal to the number of
-coset representatives words of length <M>n</M>.
+coset representative words of length <M>n</M>.
 <P/>
 If the coefficients in this rational function are larger than about <M>16000</M>
 then strange error messages will appear and <C>fail</C> will be returned.
