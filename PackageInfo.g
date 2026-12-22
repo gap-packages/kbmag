@@ -13,7 +13,7 @@ Persons := [
     IsAuthor      := true,
     IsMaintainer  := false,
     Email := "D.F.Holt@warwick.ac.uk",
-    WWWHome := "https://homepages.warwick.ac.uk/staff/D.F.Holt/",
+    WWWHome := "https://sites.google.com/view/derekholt/",
     PostalAddress := Concatenation( [
                        "Mathematics Institute\n",
                        "University of Warwick\n",
