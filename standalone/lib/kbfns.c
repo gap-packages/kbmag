@@ -959,7 +959,10 @@ void build_quicktable(rewriting_system *rwsptr)
   int **table;
 restart:
   if (rwsptr->double_states) {
-    rwsptr->current_maxstates *= 2;
+    /* Do not let the doubling overflow an int. */
+    rwsptr->current_maxstates = rwsptr->current_maxstates > MAXSTATES_LIMIT / 2
+                                    ? MAXSTATES_LIMIT
+                                    : rwsptr->current_maxstates * 2;
     tfree(rwsptr->reduction_fsa->table->table_data_ptr[0]);
     tfree(rwsptr->reduction_fsa->table->table_data_ptr);
     fsa_table_init(rwsptr->reduction_fsa->table, rwsptr->current_maxstates,
@@ -1002,12 +1005,13 @@ int modify_table(int relno, rewriting_system *rwsptr)
     rk_add_lhs(relno, rwsptr);
     return 1;
   }
-  if (len + rwsptr->num_states > rwsptr->current_maxstates) {
+  if (len > rwsptr->current_maxstates - rwsptr->num_states) {
     /* The number of states of the table could exceed the maximum, so we give up
      * immediately - if maxstates is set we stop completely, and otherwise we
      * double rwsptr->current_maxstates after next tidying.
      */
-    if (rwsptr->current_maxstates == rwsptr->maxstates) {
+    if (rwsptr->current_maxstates == rwsptr->maxstates ||
+        rwsptr->current_maxstates >= MAXSTATES_LIMIT) {
       if (kbm_print_level > 0)
         printf("#Maximum number of states exceeded.\n");
       rwsptr->halting = TRUE;
@@ -1017,7 +1021,9 @@ int modify_table(int relno, rewriting_system *rwsptr)
       if (kbm_print_level > 2 && kbm_print_level % 3 == 0)
         printf(
             "    #Current_maxstates exceeded - will tidy and increase to %d.\n",
-            rwsptr->current_maxstates * 2);
+            rwsptr->current_maxstates > MAXSTATES_LIMIT / 2
+                ? MAXSTATES_LIMIT
+                : rwsptr->current_maxstates * 2);
       rwsptr->double_states = TRUE;
     }
     rwsptr->tidyon = rwsptr->tidyon_now = TRUE;

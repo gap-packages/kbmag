@@ -15,6 +15,9 @@
 #include <inttypes.h>
 
 #define MAXINT 2147483647
+/* Largest permitted number of states of the reduction automaton: state
+ * numbers, and maxstates + 1, must fit in an int. */
+#define MAXSTATES_LIMIT (MAXINT - 1)
 #define MAXSHORT 32767
 #define MAXUSHORT 65535
 #define MAXCHAR 127
